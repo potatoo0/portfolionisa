@@ -1,13 +1,15 @@
 # portfolionisa
 
-A video editing portfolio of short-form vertical videos made for PUSOKO × GIRI.
+Video editing portfolio of Nisa Lutantia Ayu Sholekha: short-form explainers, animation edits, food content and brand work for PUSOKO × GIRI.
 
 Live site: https://potatoo0.github.io/portfolionisa/
 
 ## Adding or changing videos
 Open `index.html` and edit the `VIDEOS` list near the bottom. Each entry needs:
-- `id`: the Google Drive file ID (the part after `/file/d/` in the share link)
-- `title`, `tag` (used for the filter buttons), `date`, `desc`
+- `id`: the Google Drive file ID (the part after `/file/d/` in the share link), or the YouTube video ID for Shorts
+- `src: "yt"` for YouTube videos (leave it out for Google Drive)
+- `group`: `"brand"` (PUSOKO × GIRI) or `"personal"`
+- `title`, `tag` (category), `date`, `desc`
 
 To play on the site, a video must be shared in Drive as **Anyone with the link → Viewer**.
 

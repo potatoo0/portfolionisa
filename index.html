@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nisa — Video Editing Portfolio</title>
-<meta name="description" content="Short-form video portfolio: content creation and video editing for PUSOKO × GIRI.">
+<title>Nisa Lutantia — Video Editing Portfolio</title>
+<meta name="description" content="Video editing portfolio of Nisa Lutantia Ayu Sholekha: short-form TikTok, Reels and YouTube Shorts, animation edits, food content and brand work for PUSOKO × GIRI.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -66,6 +66,12 @@
   .card:hover .play,.card:focus-visible .play{opacity:1}
   @media (hover:none){.play{opacity:.9}}
 
+  .fullname{font-weight:600;color:var(--green);margin:-6px 0 14px;letter-spacing:.02em}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:8px 0 18px}
+  .section-head + .grid{margin-bottom:56px}
+  .section-head h2{font-family:Fraunces,serif;font-size:clamp(26px,3.4vw,36px);line-height:1.1}
+  .section-head p{color:var(--muted);font-size:14px;max-width:460px;text-align:right}
+  @media (max-width:820px){.section-head{flex-direction:column;align-items:flex-start}.section-head p{text-align:left}}
   /* About */
   .about{border-top:1px solid var(--line);padding:56px 0}
   .about .wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:40px}
@@ -102,14 +108,15 @@
 <header>
   <div class="wrap hero">
     <div>
-      <span class="eyebrow">Content Creator · Video Editor</span>
+      <span class="eyebrow">Video Editor · Content Creator</span>
       <h1>Hi, I'm <em>Nisa.</em></h1>
-      <p class="lead">Short-form vertical videos I wrote, shot and edited for <strong>PUSOKO × GIRI</strong> (PT Gema Inovasi Agri). They cover hybrid corn seed education, farmer testimonials and stories from the field.</p>
+      <p class="fullname">Nisa Lutantia Ayu Sholekha</p>
+      <p class="lead">I edit engaging TikTok, Reels and YouTube Shorts with CapCut and Adobe After Effects. This portfolio has my brand work for <strong>PUSOKO × GIRI</strong>, plus my own short-form explainers, animation edits and food stories.</p>
     </div>
     <div class="stats">
       <div class="stat"><b id="statVideos">0</b><span>videos</span></div>
       <div class="stat"><b>9:16</b><span>vertical format</span></div>
-      <div class="stat"><b>2026</b><span>internship</span></div>
+      <div class="stat"><b>4</b><span>content styles</span></div>
     </div>
   </div>
 </header>
@@ -122,7 +129,7 @@
 
 <main>
   <div class="wrap">
-    <div class="grid" id="grid"></div>
+    <div id="sections"></div>
   </div>
 </main>
 
@@ -132,8 +139,10 @@
     <div>
       <p>During my internship as a Content Creator / Video Editor at PT Gema Inovasi Agri (GIRI) × PUSOKO, I made weekly social media videos for the Nogorojo hybrid corn seed line. They explain farming problems in simple terms, show real harvests and give farmers a voice.</p>
       <p>Each video was planned, filmed on location and edited for Reels/TikTok, then revised with feedback from the team.</p>
+      <p>Outside the internship, I edit my own YouTube Shorts: fast-paced explainers, animated edits and food history stories.</p>
       <div class="skills">
-        <span>Scriptwriting</span><span>Field shooting</span><span>Short-form editing</span>
+        <span>CapCut editing</span><span>Adobe After Effects</span><span>Vertical 9:16</span>
+        <span>Animation</span><span>Food visuals</span><span>Scriptwriting</span><span>Field shooting</span>
         <span>Captions &amp; subtitles</span><span>Motion text</span><span>Revision workflow</span>
       </div>
     </div>
@@ -141,7 +150,7 @@
 </section>
 
 <footer>
-  <div class="wrap">© 2026 Nisa · Videos hosted on Google Drive</div>
+  <div class="wrap">© 2026 Nisa Lutantia Ayu Sholekha · Videos hosted on Google Drive and YouTube</div>
 </footer>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
@@ -159,87 +168,133 @@
 
 <script>
 /* ===== Edit your videos here =====
-   id   = Google Drive file ID (the part after /file/d/ in the share link)
-   tag  = filter category
-   Files must be shared as "Anyone with the link" to play.            */
+   id    = Google Drive file ID (the part after /file/d/), or the YouTube video ID when src:"yt"
+   group = "brand" (PUSOKO × GIRI) or "personal"
+   tag   = category shown on the card
+   Drive files must be shared as "Anyone with the link" to play.        */
 const VIDEOS = [
-  { id:"1AoZiPIdP-3MkCBHc7D3PoEo2bbxdfncL", title:"Nogorojo dan Cerita Hasil Panen", tag:"Testimonial", date:"Dec 2026",
+  { id:"1AoZiPIdP-3MkCBHc7D3PoEo2bbxdfncL", title:"Nogorojo dan Cerita Hasil Panen", group:"brand", tag:"Testimonial", date:"Dec 2026",
     desc:"A farmer's harvest story with Nogorojo seed." },
-  { id:"1BtiAcVN66JGDWNBqk0bm127kMxalZd9S", title:"Momen Ketika Diajak Lihat Benih Jagung Paling Mantep! 🌽", tag:"Field", date:"Nov 2026",
+  { id:"1BtiAcVN66JGDWNBqk0bm127kMxalZd9S", title:"Momen Ketika Diajak Lihat Benih Jagung Paling Mantep! 🌽", group:"brand", tag:"Field", date:"Nov 2026",
     desc:"Behind-the-scenes field visit to see the seed up close." },
-  { id:"1FYzSOINVmd9a_npu28cJt9NF4Xcelizq", title:"Kelihatan Hijau Semua, Petani Tetap Nggak Bisa Cuma Lihat dari Jauh", tag:"Education", date:"Nov 2026",
+  { id:"1FYzSOINVmd9a_npu28cJt9NF4Xcelizq", title:"Kelihatan Hijau Semua, Petani Tetap Nggak Bisa Cuma Lihat dari Jauh", group:"brand", tag:"Education", date:"Nov 2026",
     desc:"Why farmers still have to check their crops up close, even when the field looks healthy." },
-  { id:"13-I5K01CsepZ33zUQiCVu0ve4wY6ujGn", title:"Tiga Tongkol dalam Satu Tanaman? Nogorojo Memang Ngeri!", tag:"Field", date:"Nov 2026",
+  { id:"13-I5K01CsepZ33zUQiCVu0ve4wY6ujGn", title:"Tiga Tongkol dalam Satu Tanaman? Nogorojo Memang Ngeri!", group:"brand", tag:"Field", date:"Nov 2026",
     desc:"Showing three cobs on a single plant." },
-  { id:"1kWcrbZhidtfrSVfcLQktbN4WGnKbBYvi", title:"Dari Lahan Langsung: Lihat Penampakan Tongkol Jagungnya!", tag:"Field", date:"Nov 2026",
+  { id:"1kWcrbZhidtfrSVfcLQktbN4WGnKbBYvi", title:"Dari Lahan Langsung: Lihat Penampakan Tongkol Jagungnya!", group:"brand", tag:"Field", date:"Nov 2026",
     desc:"Straight from the field: a look at the corn cobs." },
-  { id:"1_lzlL3G143vhi7dS4w8tl6QT_DRaOVMr", title:"Nogorojo's New Instant, CEK! 📸", tag:"Field", date:"Nov 2026",
+  { id:"1_lzlL3G143vhi7dS4w8tl6QT_DRaOVMr", title:"Nogorojo's New Instant, CEK! 📸", group:"brand", tag:"Field", date:"Nov 2026",
     desc:"A quick photo-style showcase of the crop." },
-  { id:"1urVEZjp1-XCj7keU5Ikekx_I6jL6vg62", title:"Kenapa Sih Gak Mau Pake Bibit Lain Selain Nogorojo? 🌽", tag:"Testimonial", date:"Week 9",
+  { id:"1urVEZjp1-XCj7keU5Ikekx_I6jL6vg62", title:"Kenapa Sih Gak Mau Pake Bibit Lain Selain Nogorojo? 🌽", group:"brand", tag:"Testimonial", date:"Week 9",
     desc:"Farmers explain why they stick with Nogorojo." },
-  { id:"1WbbSLFnKH1wfj0fSTavM6bvOBsurA0aB", title:"Testimoni Perkembangan Tanaman PUSOKO di Lahan Petani", tag:"Testimonial", date:"Week 8",
+  { id:"1WbbSLFnKH1wfj0fSTavM6bvOBsurA0aB", title:"Testimoni Perkembangan Tanaman PUSOKO di Lahan Petani", group:"brand", tag:"Testimonial", date:"Week 8",
     desc:"A farmer's testimonial on how PUSOKO plants grew on their land." },
-  { id:"194M15_2BMVuDcSxVyRqZwM38UYpHBSFM", title:"Yuk Intip Kandungan Nutrisi Biji Jagung PUSOKO! 🌽", tag:"Education", date:"Oct 2026",
+  { id:"194M15_2BMVuDcSxVyRqZwM38UYpHBSFM", title:"Yuk Intip Kandungan Nutrisi Biji Jagung PUSOKO! 🌽", group:"brand", tag:"Education", date:"Oct 2026",
     desc:"An explainer on the nutrients in PUSOKO corn kernels." },
-  { id:"1Va7ME1RM_46Ls2WqnmTFxS5IrJshGXTu", title:"Cuaca Panas Gak Ada Hujan, Bagaimana Performa Nogorojo?", tag:"Education", date:"Week 6",
+  { id:"1Va7ME1RM_46Ls2WqnmTFxS5IrJshGXTu", title:"Cuaca Panas Gak Ada Hujan, Bagaimana Performa Nogorojo?", group:"brand", tag:"Education", date:"Week 6",
     desc:"How Nogorojo performs in hot, dry weather." },
-  { id:"1JrIPPVg-Wun7d15pFAjV-otB19UqzXcM", title:"Kenapa Jagung Bisa Tumbuh Tinggi Tapi Tongkolnya Kecil?", tag:"Education", date:"Week 5",
+  { id:"1JrIPPVg-Wun7d15pFAjV-otB19UqzXcM", title:"Kenapa Jagung Bisa Tumbuh Tinggi Tapi Tongkolnya Kecil?", group:"brand", tag:"Education", date:"Week 5",
     desc:"Why corn can grow tall but still produce small cobs." },
-  { id:"1hScsV3mpL81_s8sUx9ySRPiNSESbW_6B", title:"Day 1 Jadi Content Creator Jagung", tag:"Field", date:"Week 4",
+  { id:"1hScsV3mpL81_s8sUx9ySRPiNSESbW_6B", title:"Day 1 Jadi Content Creator Jagung", group:"brand", tag:"Field", date:"Week 4",
     desc:"A vlog of my first day as a corn content creator." },
-  { id:"11iEQ_WBMewuCXc-f7FVDPdjFiZl1nNs5", title:"Kenapa Ujung Tongkol Bisa Kosong?", tag:"Education", date:"Week 3",
+  { id:"11iEQ_WBMewuCXc-f7FVDPdjFiZl1nNs5", title:"Kenapa Ujung Tongkol Bisa Kosong?", group:"brand", tag:"Education", date:"Week 3",
     desc:"What causes empty tips on corn cobs." },
-  { id:"17WjoMI457JvblDHNKibtMWqOISxBS8nb", title:"Dikira Petani Cuma Nunggu Panen?", tag:"Education", date:"Week 2",
+  { id:"17WjoMI457JvblDHNKibtMWqOISxBS8nb", title:"Dikira Petani Cuma Nunggu Panen?", group:"brand", tag:"Education", date:"Week 2",
     desc:"Farming is more than just waiting for harvest." },
-  { id:"1DwgaJgd-jae42Fv9cLX6KSVZYMSd5l0j", title:"Testimoni Nogorojo", tag:"Testimonial", date:"Week 1",
+  { id:"1DwgaJgd-jae42Fv9cLX6KSVZYMSd5l0j", title:"Testimoni Nogorojo", group:"brand", tag:"Testimonial", date:"Week 1",
     desc:"My first testimonial video for Nogorojo." },
+  { id:"MB9-yZOSQLc", src:"yt", group:"personal", tag:"Short-form", date:"YouTube Shorts",
+    title:"What's the most expensive movie in the world?", desc:"A fast-paced explainer edit with motion graphics and cut-out visuals." },
+  { id:"KayYSmq7NKs", src:"yt", group:"personal", tag:"Short-form", date:"YouTube Shorts",
+    title:"What happens if you end up in the middle of the Large Hadron Collider?", desc:"A science what-if, edited with sound design and kinetic captions." },
+  { id:"imtkVRAC9wo", src:"yt", group:"personal", tag:"Short-form", date:"YouTube Shorts",
+    title:"What happens if you fall into a black hole?", desc:"A science what-if with layered visual effects." },
+  { id:"IAcao8CGNio", src:"yt", group:"personal", tag:"Animation", date:"YouTube Shorts",
+    title:"How do painkillers work?", desc:"An animated explainer edit." },
+  { id:"ttjpHEiVm8Y", src:"yt", group:"personal", tag:"Animation", date:"YouTube Shorts",
+    title:"Immune system personality: someone with allergies vs someone without", desc:"An animated comedy explainer about the immune system." },
+  { id:"4DW229zlsgI", src:"yt", group:"personal", tag:"Animation", date:"YouTube Shorts",
+    title:"Amygdala hypersensitivity and communication with the hippocampus and prefrontal cortex", desc:"An animated explainer about the anxious brain." },
+  { id:"K5lFMj_wZzc", src:"yt", group:"personal", tag:"Animation", date:"YouTube Shorts",
+    title:"Teto buys a yacht and Miku gets mad", desc:"An animated fan edit." },
+  { id:"5BpquLYmlFE", src:"yt", group:"personal", tag:"Food & Product", date:"YouTube Shorts",
+    title:"Who came up with pineapple on pizza? The history of Hawaiian pizza", desc:"A food history story told with close-up food visuals." },
+  { id:"jJXOeg3B-fo", src:"yt", group:"personal", tag:"Food & Product", date:"YouTube Shorts",
+    title:"When mac and cheese was a fancy food: the history of mac and cheese", desc:"A food history story told with close-up food visuals." },
+  { id:"7GoWh0lj09I", src:"yt", group:"personal", tag:"Food & Product", date:"YouTube Shorts",
+    title:"The first cheesecake wasn't creamy: the history of cheesecake", desc:"A food history story told with close-up food visuals." },
 ];
 
-const grid = document.getElementById('grid');
+const sectionsEl = document.getElementById('sections');
 const filters = document.getElementById('filters');
 const countEl = document.getElementById('count');
 const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 document.getElementById('statVideos').textContent = VIDEOS.length;
 
-const tags = ['All', ...new Set(VIDEOS.map(v => v.tag))];
-tags.forEach((t, i) => {
+const SECTIONS = [
+  { group:'personal', title:'Short-form, animation & food edits', note:'My own YouTube Shorts: explainers, animated edits and food history stories.' },
+  { group:'brand', title:'Brand work: PUSOKO × GIRI', note:'Internship videos for the Nogorojo hybrid corn seed line: education, field footage and farmer testimonials.' },
+];
+const FILTERS = [
+  { label:'All', fn: () => true },
+  { label:'Short-form', fn: v => v.tag === 'Short-form' },
+  { label:'Animation', fn: v => v.tag === 'Animation' },
+  { label:'Food & Product', fn: v => v.tag === 'Food & Product' },
+  { label:'PUSOKO × GIRI', fn: v => v.group === 'brand' },
+];
+FILTERS.forEach((f, i) => {
   const b = document.createElement('button');
   b.className = 'chip' + (i === 0 ? ' on' : '');
-  b.textContent = t;
+  b.textContent = f.label;
   b.onclick = () => {
     filters.querySelectorAll('.chip').forEach(c => c.classList.remove('on'));
     b.classList.add('on');
-    render(t);
+    render(f.fn);
   };
   filters.insertBefore(b, countEl);
 });
 
-function render(tag = 'All') {
-  const list = tag === 'All' ? VIDEOS : VIDEOS.filter(v => v.tag === tag);
-  countEl.textContent = list.length + ' video' + (list.length === 1 ? '' : 's');
-  grid.innerHTML = list.map(v => `
+const fallbackThumb = v => v.src === 'yt'
+  ? `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`
+  : `https://drive.google.com/thumbnail?id=${v.id}&sz=w600`;
+
+const cardHTML = v => `
     <button class="card" data-id="${v.id}" aria-label="Play: ${esc(v.title)}">
       <div class="thumb">
         <img src="thumbnails/${v.id}.jpg" alt="" loading="lazy"
-             onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://drive.google.com/thumbnail?id=${v.id}&sz=w600'}else{this.parentElement.classList.add('noimg');this.remove()}">
+             onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${fallbackThumb(v)}'}else{this.parentElement.classList.add('noimg');this.remove()}">
         <div class="fallback">${esc(v.title)}</div>
         <span class="play" aria-hidden="true"></span>
       </div>
       <h3 class="sr">${esc(v.title)}</h3>
-    </button>`).join('');
-  grid.querySelectorAll('.card').forEach(c => c.onclick = () => open(c.dataset.id));
+    </button>`;
+
+function render(fn = () => true) {
+  const list = VIDEOS.filter(fn);
+  countEl.textContent = list.length + ' video' + (list.length === 1 ? '' : 's');
+  sectionsEl.innerHTML = SECTIONS.map(sec => {
+    const items = list.filter(v => v.group === sec.group);
+    if (!items.length) return '';
+    return `<div class="section-head"><h2>${esc(sec.title)}</h2><p>${esc(sec.note)}</p></div>
+      <div class="grid">${items.map(cardHTML).join('')}</div>`;
+  }).join('');
+  sectionsEl.querySelectorAll('.card').forEach(c => c.onclick = () => open(c.dataset.id));
 }
 
 const modal = document.getElementById('modal');
 const frame = document.getElementById('mFrame');
 function open(id) {
   const v = VIDEOS.find(x => x.id === id);
-  frame.src = `https://drive.google.com/file/d/${id}/preview`;
+  const yt = v.src === 'yt';
+  frame.src = yt ? `https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1`
+                 : `https://drive.google.com/file/d/${id}/preview`;
   document.getElementById('mTitle').textContent = v.title;
   document.getElementById('mTag').textContent = v.tag + ' · ' + v.date;
   document.getElementById('mDesc').textContent = v.desc;
-  document.getElementById('mLink').href = `https://drive.google.com/file/d/${id}/view`;
+  const link = document.getElementById('mLink');
+  link.href = yt ? `https://youtube.com/shorts/${id}` : `https://drive.google.com/file/d/${id}/view`;
+  link.textContent = yt ? 'Watch on YouTube ↗' : 'Open in Google Drive ↗';
   modal.classList.add('open');
   document.body.style.overflow = 'hidden';
 }
