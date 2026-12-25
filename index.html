@@ -86,6 +86,8 @@
   .modal.open{display:flex}
   .player{display:grid;grid-template-columns:auto 300px;gap:0;background:var(--paper);border-radius:22px;overflow:hidden;max-height:92vh}
   .frame{height:min(86vh,760px);aspect-ratio:9/16;background:#000}
+  .frame video{width:100%;height:100%;display:block;object-fit:contain}
+  .frame [hidden]{display:none}
   .frame iframe{width:100%;height:100%;border:0;display:block}
   .side{padding:28px 24px;display:flex;flex-direction:column;gap:12px}
   .side h3{font-family:Fraunces,serif;font-size:24px;line-height:1.2}
@@ -111,12 +113,12 @@
       <span class="eyebrow">Video Editor · Content Creator</span>
       <h1>Hi, I'm <em>Nisa.</em></h1>
       <p class="fullname">Nisa Lutantia Ayu Sholekha</p>
-      <p class="lead">I edit engaging TikTok, Reels and YouTube Shorts with CapCut and Adobe After Effects. This portfolio has my brand work for <strong>PUSOKO × GIRI</strong>, plus my own short-form explainers, animation edits and food stories.</p>
+      <p class="lead">I edit engaging TikTok, Reels and YouTube Shorts with CapCut and Adobe After Effects. This portfolio has my brand work for <strong>Kinami Talent</strong> and <strong>PUSOKO × GIRI</strong>, plus my own short-form explainers, animation edits and food stories.</p>
     </div>
     <div class="stats">
       <div class="stat"><b id="statVideos">0</b><span>videos</span></div>
       <div class="stat"><b>9:16</b><span>vertical format</span></div>
-      <div class="stat"><b>4</b><span>content styles</span></div>
+      <div class="stat"><b>5</b><span>content styles</span></div>
     </div>
   </div>
 </header>
@@ -156,7 +158,7 @@
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <button class="close" id="close" aria-label="Close">×</button>
   <div class="player">
-    <div class="frame"><iframe id="mFrame" allow="autoplay; fullscreen" allowfullscreen title="Video player"></iframe></div>
+    <div class="frame"><iframe id="mFrame" allow="autoplay; fullscreen" allowfullscreen title="Video player"></iframe><video id="mVideo" controls playsinline hidden></video></div>
     <div class="side">
       <span class="eyebrow" id="mTag"></span>
       <h3 id="mTitle"></h3>
@@ -168,11 +170,14 @@
 
 <script>
 /* ===== Edit your videos here =====
-   id    = Google Drive file ID (the part after /file/d/), or the YouTube video ID when src:"yt"
-   group = "brand" (PUSOKO × GIRI) or "personal"
+   id    = Google Drive file ID (the part after /file/d/), the YouTube video ID when src:"yt",
+           or the file name in videos/ (without .mp4) when src:"file"
+   group = "brand" or "personal"
    tag   = category shown on the card
    Drive files must be shared as "Anyone with the link" to play.        */
 const VIDEOS = [
+  { id:"kinami-talent", src:"file", group:"brand", tag:"Talent promo", date:"Dec 2026",
+    title:"Kinami Talent: Who's the face of your brand?", desc:"A talent promo introducing five in-house talents, edited with kinetic captions, stickers and photo cut-outs." },
   { id:"1AoZiPIdP-3MkCBHc7D3PoEo2bbxdfncL", title:"Nogorojo dan Cerita Hasil Panen", group:"brand", tag:"Testimonial", date:"Dec 2026",
     desc:"A farmer's harvest story with Nogorojo seed." },
   { id:"1BtiAcVN66JGDWNBqk0bm127kMxalZd9S", title:"Momen Ketika Diajak Lihat Benih Jagung Paling Mantep! 🌽", group:"brand", tag:"Field", date:"Nov 2026",
@@ -234,14 +239,15 @@ document.getElementById('statVideos').textContent = VIDEOS.length;
 
 const SECTIONS = [
   { group:'personal', title:'Short-form, animation & food edits', note:'My own YouTube Shorts: explainers, animated edits and food history stories.' },
-  { group:'brand', title:'Brand work: PUSOKO × GIRI', note:'Internship videos for the Nogorojo hybrid corn seed line: education, field footage and farmer testimonials.' },
+  { group:'brand', title:'Brand work: Kinami Talent and PUSOKO × GIRI', note:'A talent promo for Kinami Talent, plus internship videos for the Nogorojo hybrid corn seed line: education, field footage and farmer testimonials.' },
 ];
 const FILTERS = [
   { label:'All', fn: () => true },
   { label:'Short-form', fn: v => v.tag === 'Short-form' },
   { label:'Animation', fn: v => v.tag === 'Animation' },
   { label:'Food & Product', fn: v => v.tag === 'Food & Product' },
-  { label:'PUSOKO × GIRI', fn: v => v.group === 'brand' },
+  { label:'Talent promo', fn: v => v.tag === 'Talent promo' },
+  { label:'PUSOKO × GIRI', fn: v => v.group === 'brand' && v.tag !== 'Talent promo' },
 ];
 FILTERS.forEach((f, i) => {
   const b = document.createElement('button');
@@ -284,23 +290,35 @@ function render(fn = () => true) {
 
 const modal = document.getElementById('modal');
 const frame = document.getElementById('mFrame');
+const video = document.getElementById('mVideo');
 function open(id) {
   const v = VIDEOS.find(x => x.id === id);
-  const yt = v.src === 'yt';
-  frame.src = yt ? `https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1`
-                 : `https://drive.google.com/file/d/${id}/preview`;
+  const yt = v.src === 'yt', file = v.src === 'file';
+  frame.hidden = file;
+  video.hidden = !file;
+  if (file) {
+    video.poster = `thumbnails/${id}.jpg`;
+    video.src = `videos/${id}.mp4`;
+    video.play().catch(() => {});
+  } else {
+    frame.src = yt ? `https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1`
+                   : `https://drive.google.com/file/d/${id}/preview`;
+  }
   document.getElementById('mTitle').textContent = v.title;
   document.getElementById('mTag').textContent = v.tag + ' · ' + v.date;
   document.getElementById('mDesc').textContent = v.desc;
   const link = document.getElementById('mLink');
-  link.href = yt ? `https://youtube.com/shorts/${id}` : `https://drive.google.com/file/d/${id}/view`;
-  link.textContent = yt ? 'Watch on YouTube ↗' : 'Open in Google Drive ↗';
+  link.href = file ? `videos/${id}.mp4` : yt ? `https://youtube.com/shorts/${id}` : `https://drive.google.com/file/d/${id}/view`;
+  link.textContent = file ? 'Open video ↗' : yt ? 'Watch on YouTube ↗' : 'Open in Google Drive ↗';
   modal.classList.add('open');
   document.body.style.overflow = 'hidden';
 }
 function close() {
   modal.classList.remove('open');
   frame.src = '';
+  video.pause();
+  video.removeAttribute('src');
+  video.load();
   document.body.style.overflow = '';
 }
 document.getElementById('close').onclick = close;
